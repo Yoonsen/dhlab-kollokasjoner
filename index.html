@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kollokasjonsanalyse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div>
+        <h1>Kollokasjonsanalyse</h1>
+        <p class="muted">Arbeid videre med kollokasjoner fra Neo-DHLAB. Appen leser datapakker (<code>*.colloc.json</code>, «Datapakke ⬇» i Kollokasjoner) og regner alt i nettleseren.</p>
+      </div>
+    </header>
+
+    <section class="card" id="bundles-card" aria-labelledby="bundles-h">
+      <div class="card-head">
+        <h2 id="bundles-h">Datapakker</h2>
+        <label class="btn-secondary file-btn">Les inn …<input type="file" id="bundle-file" accept=".json,application/json" multiple hidden></label>
+      </div>
+      <div id="drop" class="drop">Slipp datapakker her, eller bruk «Les inn …».</div>
+      <p id="bundle-msg" class="msg" role="status"></p>
+      <div id="bundles"></div>
+    </section>
+
+    <section class="card" id="work" hidden>
+      <div class="toolbar" role="toolbar" aria-label="Visning og mål">
+        <div class="seg" role="tablist" aria-label="Visning">
+          <button type="button" role="tab" data-view="table">Tabell</button>
+          <button type="button" role="tab" data-view="compare">Sammenlign</button>
+          <button type="button" role="tab" data-view="scatter">Punktkart</button>
+        </div>
+        <label>Mål <select id="measure"></select></label>
+        <label class="check"><input type="checkbox" id="hide-punct" checked> Skjul tegnsetting</label>
+        <label>Minst <input type="number" id="min-counts" min="0" step="1" value="0" class="num"> forekomster</label>
+        <input type="search" id="word-filter" placeholder="Filtrer ord …" aria-label="Filtrer ord">
+        <button type="button" class="btn-secondary push" id="csv">CSV ⬇</button>
+      </div>
+
+      <div class="listbar" id="listbar">
+        <label>Mot ordliste <select id="list-select"></select></label>
+        <label class="btn-secondary file-btn small">Last opp …<input type="file" id="list-file" accept=".txt,.tsv,.csv,text/plain,text/tab-separated-values" hidden></label>
+        <label>Topp <select id="eval-k"><option>10</option><option>20</option><option selected>50</option><option>100</option><option>200</option></select></label>
+        <label class="check"><input type="checkbox" id="only-list"> Bare ordene på lista</label>
+      </div>
+      <div id="eval"></div>
+
+      <div id="view"></div>
+    </section>
+
+    <footer class="muted small">
+      Datapakkene inneholder ord, tall og mål, ingen tekst fra samlingen. Formatet er beskrevet i
+      <a href="https://github.com/Yoonsen/neo-dhlab/blob/main/docs/COLLOCATION_BUNDLE.md">COLLOCATION_BUNDLE.md</a>.
+      Pakkene du leser inn, blir liggende i denne nettleseren til du fjerner dem.
+    </footer>
+  </main>
+  <div id="tip" class="tip" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
